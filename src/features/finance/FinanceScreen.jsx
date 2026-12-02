@@ -11,6 +11,7 @@ import { Cr, Tr, wr } from "../year/academicPhase.js";
 import { useToast } from "../../lib/contexts.js";
 import { daysUntil, formatLongDate } from "../../lib/dates.js";
 import { formatMoney } from "../../lib/format.js";
+import { today } from "../../lib/dataMode.js";
 export function FinanceScreen(props) {
   let {
       transactions,
@@ -55,7 +56,7 @@ export function FinanceScreen(props) {
       setStudentFinancePayments,
     } = props,
     ce = useMemo(() => {
-      let e = new Date(`2026-07-22`);
+      let e = today();
       e.setDate(e.getDate() - 6);
       return e;
     }, []),

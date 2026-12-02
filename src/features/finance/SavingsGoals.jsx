@@ -5,6 +5,7 @@ import { Q } from "./financeLogic.js";
 import { useToast } from "../../lib/contexts.js";
 import { formatLongDate } from "../../lib/dates.js";
 import { formatMoney } from "../../lib/format.js";
+import { today } from "../../lib/dataMode.js";
 function fu(e, t) {
   if (e.target <= 0 || e.current >= e.target) {
     return null;
@@ -71,7 +72,7 @@ export function SavingsGoals({ tips, goals, setGoals, weeklyRate }) {
               i = weeklyRate > 0 ? Math.ceil(n / weeklyRate) : null,
               a =
                 i !== null && n > 0
-                  ? formatLongDate(new Date(new Date(`2026-07-22`).getTime() + i * 7 * 864e5))
+                  ? formatLongDate(new Date(today().getTime() + i * 7 * 864e5))
                   : null,
               o = e.current >= e.target && e.target > 0,
               s = !o && t >= 90,

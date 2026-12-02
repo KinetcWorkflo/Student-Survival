@@ -23,6 +23,14 @@ Other scripts:
 
 Built with React 19, Vite, Tailwind CSS 4 and lucide-react icons. Versions are pinned exactly in `package.json`. `lucide-react` is held at 1.26.0 because later releases redraw some of the icons the app uses.
 
+## First launch and example data
+
+On first launch the app asks for the student's name, university, course, year, accommodation, monthly budget and the date their term started. It then starts empty, using the real date. Everything is saved on that device only.
+
+"Explore with example data" on that screen loads the demo student (Alex Morgan) instead, frozen on the demo date of 22 July 2026 so the example deadlines and history line up. A banner shows on every screen while example data is in use, with a button to clear it and set up for real. The switch is in `src/lib/dataMode.js`; each piece of demo data in `App.jsx` is wrapped in `exampleOr(example, empty)`.
+
+There are no real accounts yet. "Sign out" returns to a welcome-back screen on the same device, and "Start again" there deletes the device's data.
+
 ## Payments (Stripe)
 
 Premium costs £3.99 a month or £29.99 a year. The app has two billing modes:

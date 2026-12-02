@@ -1,4 +1,5 @@
-export const daysUntil = (e, t = new Date(`2026-07-22`)) => Math.ceil((new Date(e) - t) / 864e5);
+import { today } from "./dataMode.js";
+export const daysUntil = (e, t = today()) => Math.ceil((new Date(e) - t) / 864e5);
 export const formatLongDate = (e) =>
   (e instanceof Date ? e : new Date(e)).toLocaleDateString(`en-GB`, {
     day: `numeric`,

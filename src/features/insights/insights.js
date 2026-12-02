@@ -1,6 +1,7 @@
 import { yi } from "../grocery/groceryKit.js";
 import { daysUntil } from "../../lib/dates.js";
 import { formatMoney } from "../../lib/format.js";
+import { todayISO } from "../../lib/dataMode.js";
 export const $i = (e = 5) =>
   yi
     .filter((e) => e.protein > 10 && e.price > 0)
@@ -10,7 +11,7 @@ export const $i = (e = 5) =>
     }))
     .sort((e, t) => t.perPound - e.perPound)
     .slice(0, e);
-const ea = `2026-07-22`;
+const ea = todayISO();
 const ta = (e) => Math.round((new Date(ea) - new Date(e)) / 864e5);
 const na = (e, t, n) => {
   let r = ta(e);

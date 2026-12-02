@@ -40,6 +40,7 @@ import { AcademicsScreen } from "./features/academics/AcademicsScreen.jsx";
 import { ku } from "./features/academics/academicsLogic.js";
 import { AssistantScreen } from "./features/assistant/AssistantScreen.jsx";
 import { AuthScreen } from "./features/auth/AuthScreen.jsx";
+import { ExampleDataBanner } from "./components/ExampleDataBanner.jsx";
 import { CalculatorsScreen } from "./features/calculators/CalculatorsScreen.jsx";
 import { CareerScreen } from "./features/career/CareerScreen.jsx";
 import { Qu, ed } from "./features/career/careerLogic.js";
@@ -83,9 +84,10 @@ import { assignmentProgress, daysUntil, startOfWeekISO } from "./lib/dates.js";
 import { formatMoney } from "./lib/format.js";
 import { dn, fn } from "./lib/grades.js";
 import { usePersistentState } from "./lib/usePersistentState.js";
+import { clearAllData, exampleOr, isExampleData, today } from "./lib/dataMode.js";
 export function App({ theme, appearance, setAppearance }) {
   let r = useToast(),
-    [i, a] = useState(returningFromStripe),
+    [i, a] = useState(true),
     [o, s] = useState(() => (returningFromStripe() ? `subscription` : `home`)),
     [c, l] = useState(false),
     [u, d] = usePersistentState(`profile`, {
@@ -96,35 +98,28 @@ export function App({ theme, appearance, setAppearance }) {
       year: `2nd Year`,
       accommodation: `Shared House`,
       monthlyBudget: 650,
+      termStart: `2026-05-25`,
     }),
-    [f, p] = usePersistentState(`transactions`, Dr),
-    [m, h] = usePersistentState(`bills`, Or),
-    [g, v] = usePersistentState(`savingsGoals`, [
-      {
-        id: 1,
-        name: `Holiday`,
-        current: 180,
-        target: 400,
-      },
-    ]),
+    [f, p] = usePersistentState(`transactions`, exampleOr(Dr, [])),
+    [m, h] = usePersistentState(`bills`, exampleOr(Or, [])),
+    [g, v] = usePersistentState(
+      `savingsGoals`,
+      exampleOr([{ id: 1, name: `Holiday`, current: 180, target: 400 }], []),
+    ),
     [y, b] = usePersistentState(`customWantsCategories`, []),
     [x, S] = usePersistentState(`customNeedsCategories`, []),
     [C, w] = usePersistentState(`hiddenWantsCategories`, []),
     [T, ee] = usePersistentState(`hiddenNeedsCategories`, []),
-    [E, D] = usePersistentState(`daysSinceReview`, 9),
+    [E, D] = usePersistentState(`daysSinceReview`, exampleOr(9, 0)),
     O = () => D(0),
-    [k, te] = usePersistentState(`incomeSources`, Nr),
-    [A, j] = usePersistentState(`studentFinancePayments`, [
-      {
-        id: 1,
-        date: `2026-09-22`,
-        amount: 1850,
-        status: `Not paid`,
-      },
-    ]),
-    [re, M] = usePersistentState(`timetable`, en),
-    [N, ie] = usePersistentState(`assignments`, sn),
-    [ae, oe] = usePersistentState(`studySessionsThisWeek`, 2),
+    [k, te] = usePersistentState(`incomeSources`, exampleOr(Nr, [])),
+    [A, j] = usePersistentState(
+      `studentFinancePayments`,
+      exampleOr([{ id: 1, date: `2026-09-22`, amount: 1850, status: `Not paid` }], []),
+    ),
+    [re, M] = usePersistentState(`timetable`, exampleOr(en, [])),
+    [N, ie] = usePersistentState(`assignments`, exampleOr(sn, [])),
+    [ae, oe] = usePersistentState(`studySessionsThisWeek`, exampleOr(2, 0)),
     [se, ce] = usePersistentState(`customStudyTasks`, {}),
     [le, ue] = usePersistentState(`studyWeekAnchor`, () => startOfWeekISO());
   useEffect(() => {
@@ -134,7 +129,7 @@ export function App({ theme, appearance, setAppearance }) {
       ue(e);
     }
   }, []);
-  let [de, P] = usePersistentState(`moduleDetails`, ln),
+  let [de, P] = usePersistentState(`moduleDetails`, exampleOr(ln, [])),
     [fe, pe] = usePersistentState(`placements`, ss),
     [F, me] = usePersistentState(`careerProfile`, {
       skills: [],
@@ -143,7 +138,7 @@ export function App({ theme, appearance, setAppearance }) {
       goal: ``,
       cvCreated: false,
     }),
-    [he, ge] = usePersistentState(`skillTracker`, fs),
+    [he, ge] = usePersistentState(`skillTracker`, exampleOr(fs, { technical: [], soft: [] })),
     [_e, ve] = usePersistentState(`roadmapChecks`, () =>
       Object.fromEntries(Object.entries(ls).map(([e, t]) => [e, t.items.map(() => false)])),
     ),
@@ -160,12 +155,28 @@ export function App({ theme, appearance, setAppearance }) {
         };
         return typeof e == `function` ? e(n) : e;
       }),
-    [Ce, we] = usePersistentState(`experienceItems`, vs),
-    [Te, Ee] = usePersistentState(`cvChecklist`, cs),
+    [Ce, we] = usePersistentState(`experienceItems`, exampleOr(vs, [])),
+    [Te, Ee] = usePersistentState(
+      `cvChecklist`,
+      exampleOr(
+        cs,
+        cs.map((e) => ({ ...e, done: false })),
+      ),
+    ),
     [De, Oe] = usePersistentState(`customRoadmapItems`, {}),
     [ke, Ae] = usePersistentState(`roadmapItemEdits`, {}),
     [je, Me] = usePersistentState(`roadmapRemovedItems`, {}),
-    [Ne, Pe] = usePersistentState(`healthStats`, bs),
+    [Ne, Pe] = usePersistentState(
+      `healthStats`,
+      exampleOr(bs, {
+        ...bs,
+        calorieGoal: 2e3,
+        proteinGoal: 75,
+        carbsGoal: 250,
+        fatsGoal: 70,
+        goal: `Maintain`,
+      }),
+    ),
     Fe = {
       ...bs,
       ...Ne,
@@ -178,9 +189,15 @@ export function App({ theme, appearance, setAppearance }) {
         };
         return typeof e == `function` ? e(n) : e;
       }),
-    [Le, Re] = usePersistentState(`foodLog`, Ws),
+    [Le, Re] = usePersistentState(`foodLog`, exampleOr(Ws, [])),
     [ze, Be] = usePersistentState(`mealPlan`, {}),
-    [He, Ue] = usePersistentState(`habits`, Ns),
+    [He, Ue] = usePersistentState(
+      `habits`,
+      exampleOr(
+        Ns,
+        Ns.filter((e) => [2, 3, 4, 5].includes(e.id)).map((e) => ({ ...e, history: [] })),
+      ),
+    ),
     Ge = useMemo(
       () =>
         He.map((e) => {
@@ -198,9 +215,9 @@ export function App({ theme, appearance, setAppearance }) {
         }),
       [He],
     ),
-    [Ke, qe] = usePersistentState(`moodHistory`, Ps),
+    [Ke, qe] = usePersistentState(`moodHistory`, exampleOr(Ps, [])),
     [Je, Ye] = usePersistentState(`todayMood`, null),
-    [Xe, Ze] = usePersistentState(`sleepLog`, xs),
+    [Xe, Ze] = usePersistentState(`sleepLog`, exampleOr(xs, [])),
     Qe = useMemo(
       () =>
         Array.isArray(Xe)
@@ -208,11 +225,11 @@ export function App({ theme, appearance, setAppearance }) {
           : [],
       [Xe],
     ),
-    [$e] = useState(Cs),
-    [et, tt] = usePersistentState(`workoutLog`, ws),
-    [nt, rt] = usePersistentState(`journalEntries`, Ts),
-    [it, at] = usePersistentState(`waterToday`, 5),
-    [ot, st] = usePersistentState(`mealsToday`, 2),
+    [$e] = useState(() => exampleOr(Cs, [])),
+    [et, tt] = usePersistentState(`workoutLog`, exampleOr(ws, [])),
+    [nt, rt] = usePersistentState(`journalEntries`, exampleOr(Ts, [])),
+    [it, at] = usePersistentState(`waterToday`, exampleOr(5, 0)),
+    [ot, st] = usePersistentState(`mealsToday`, exampleOr(2, 0)),
     [lt, ut] = usePersistentState(`stressToday`, 5),
     [dt, ft] = usePersistentState(`socialToday`, null),
     [pt, mt] = usePersistentState(`checkInStreak`, 0),
@@ -228,12 +245,12 @@ export function App({ theme, appearance, setAppearance }) {
     },
     St = () => xt(ht, gt, pt, mt),
     Ct = () => xt(yt, bt, _t, vt),
-    [wt] = useState(Fs),
-    [Tt, Dt] = usePersistentState(`mealsHistory`, Is),
-    [Ot, kt] = usePersistentState(`stressHistory`, Ls),
-    [At, jt] = usePersistentState(`socialHistory`, Rs),
-    [Mt] = useState(zs),
-    [Nt] = useState(Bs),
+    [wt] = useState(() => exampleOr(Fs, [])),
+    [Tt, Dt] = usePersistentState(`mealsHistory`, exampleOr(Is, [])),
+    [Ot, kt] = usePersistentState(`stressHistory`, exampleOr(Ls, [])),
+    [At, jt] = usePersistentState(`socialHistory`, exampleOr(Rs, [])),
+    [Mt] = useState(() => exampleOr(zs, [])),
+    [Nt] = useState(() => exampleOr(Bs, [])),
     [Pt, Ft] = usePersistentState(`notifPrefs`, Gs),
     It = useMemo(
       () => ({
@@ -258,13 +275,26 @@ export function App({ theme, appearance, setAppearance }) {
     [Yt, Xt] = useState(`Overview`),
     [Zt, Qt] = useState(`Overview`),
     [$t, tn] = useState(null),
-    [nn, rn] = usePersistentState(`events`, Ir),
-    [an, on] = usePersistentState(`notes`, Pc),
+    [nn, rn] = usePersistentState(`events`, exampleOr(Ir, [])),
+    [an, on] = usePersistentState(`notes`, exampleOr(Pc, [])),
     [cn, un] = usePersistentState(`noteFolders`, []),
     [pn, mn] = usePersistentState(`removedNoteCategories`, []),
     [hn, gn] = usePersistentState(`noteBin`, []),
-    [_n, vn] = usePersistentState(`grocery`, Pi),
-    [yn, bn] = usePersistentState(`house`, pr),
+    [_n, vn] = usePersistentState(
+      `grocery`,
+      exampleOr(Pi, {
+        ...Pi,
+        housemates: [`You`],
+        lists: [],
+        history: [],
+        meals: {},
+        pantry: Object.fromEntries(Object.keys(Pi.pantry).map((e) => [e, `In stock`])),
+      }),
+    ),
+    [yn, bn] = usePersistentState(
+      `house`,
+      exampleOr(pr, { ...pr, members: [`You`], expenses: [], tasksDone: {}, projects: [] }),
+    ),
     [xn, Sn] = usePersistentState(`customCountdowns`, []),
     [Cn, wn] = usePersistentState(`challenges`, ci),
     [Tn, En] = usePersistentState(`yearRound`, gi),
@@ -459,7 +489,7 @@ export function App({ theme, appearance, setAppearance }) {
       overallPct: fi,
     },
     mi = useMemo(() => {
-      let e = new Date(`2026-07-22`);
+      let e = today();
       e.setDate(e.getDate() - 6);
       return e;
     }, []);
@@ -661,11 +691,16 @@ export function App({ theme, appearance, setAppearance }) {
   if (!i) {
     return (
       <AuthScreen
-        onAuth={() => {
+        profile={u}
+        onContinue={() => {
           a(true);
           r(`Welcome back, ${u.name.split(` `)[0]}`, {
             tone: `success`,
           });
+        }}
+        onStartOver={() => {
+          clearAllData();
+          window.location.reload();
         }}
       />
     );
@@ -836,6 +871,7 @@ export function App({ theme, appearance, setAppearance }) {
           </div>
         </header>
         <main className="flex-1 min-h-0 w-full max-w-3xl mx-auto p-4 sm:p-6 overflow-y-auto ss-scroll">
+          {isExampleData() && <ExampleDataBanner onStartOwn={Fi} />}
           <div key={o === `mentorchat` ? `mentorchat-${$n}` : o}>
             {(() => {
               if (!_i && B.includes(o)) {

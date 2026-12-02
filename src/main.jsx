@@ -3,6 +3,8 @@ import { createRoot } from "react-dom/client";
 import "./styles/index.css";
 import "./styles/app.css";
 import { App } from "./App.jsx";
+import { SetupScreen } from "./features/auth/AuthScreen.jsx";
+import { isSetUp } from "./lib/dataMode.js";
 import { ToastProvider } from "./components/ToastProvider.jsx";
 import { DEFAULT_APPEARANCE, TEXT_SIZE_SCALE } from "./data/seed.js";
 import { ThemeContext } from "./lib/contexts.js";
@@ -26,7 +28,7 @@ function Root() {
     <div className={`ss-root theme-${r}${n.reduceMotion ? ` ss-reduce-motion` : ``}`}>
       <ThemeContext.Provider value={r}>
         <ToastProvider>
-          <App theme={r} appearance={n} setAppearance={t} />
+          {isSetUp() ? <App theme={r} appearance={n} setAppearance={t} /> : <SetupScreen />}
         </ToastProvider>
       </ThemeContext.Provider>
     </div>

@@ -7,6 +7,7 @@ import { Au, Ou, ku } from "./academicsLogic.js";
 import { AreaTile } from "../home/HomeScreen.jsx";
 import { assignmentProgress, daysUntil } from "../../lib/dates.js";
 import { dn, fn, mn, pn } from "../../lib/grades.js";
+import { todayForDisplay } from "../../lib/dataMode.js";
 function ClassificationCard({ moduleDetails, goToTab }) {
   let n = useMemo(() => dn(moduleDetails), [moduleDetails]),
     { weightedAvg, classification, gradedCount } = fn(n),
@@ -211,7 +212,7 @@ function ClassificationCard({ moduleDetails, goToTab }) {
   );
 }
 function Nu(props) {
-  let t = new Date(`2026-07-22`).getDay(),
+  let t = todayForDisplay().getDay(),
     n = t === 0 ? 6 : t - 1,
     r = [...props].sort((e, t) => e.start.localeCompare(t.start));
   for (let e = 0; e < 7; e++) {

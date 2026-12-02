@@ -3,9 +3,11 @@ import { CheckIcon, PlusIcon } from "lucide-react";
 import { Card, Field, Modal, SectionHeader } from "../../components/ui.jsx";
 import { wd } from "./habitLogic.js";
 import { useToast } from "../../lib/contexts.js";
+import { todayISO } from "../../lib/dataMode.js";
 const dd = [`Gym`, `Run`, `Walk`, `Cycling`, `Swim`, `Sports`, `Yoga`];
 const fd = [15, 30, 45, 60];
-export const $ = `2026-07-22`;
+// Today as YYYY-MM-DD (the demo date when showing example data).
+export const $ = todayISO();
 export function ExercisePlan({ habits, setHabits, workoutLog, setWorkoutLog, onCheckIn }) {
   let a = useToast(),
     [o, s] = useState(null),

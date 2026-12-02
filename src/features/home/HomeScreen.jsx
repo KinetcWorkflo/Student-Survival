@@ -15,6 +15,7 @@ import { $ } from "../health/ExercisePlan.jsx";
 import { pd } from "../health/NutritionPanel.jsx";
 import { assignmentProgress, daysUntil } from "../../lib/dates.js";
 import { formatMoney } from "../../lib/format.js";
+import { termWeek, today, todayForDisplay } from "../../lib/dataMode.js";
 function getGreeting() {
   let e = new Date().getHours();
   return e < 12 ? `Good Morning` : e < 17 ? `Good Afternoon` : `Good Evening`;
@@ -139,12 +140,8 @@ export function AreaTile({ icon: E4, accent = `cobalt`, title, onClick, children
     </Card>
   );
 }
-const nl = new Date(`2026-05-25`);
-function rl() {
-  return Math.max(1, Math.floor((new Date(`2026-07-22`) - nl) / (7 * 864e5)) + 1);
-}
 function il() {
-  return new Date(`2026-07-22`).toLocaleDateString(`en-GB`, {
+  return todayForDisplay().toLocaleDateString(`en-GB`, {
     weekday: `long`,
     day: `numeric`,
     month: `long`,
@@ -333,7 +330,7 @@ export function HomeScreen({
 }) {
   let ce = profile.name.split(` `)[0],
     le = useMemo(() => {
-      let e = new Date(`2026-07-22`);
+      let e = today();
       e.setDate(e.getDate() - 6);
       return e;
     }, []),
@@ -519,8 +516,7 @@ export function HomeScreen({
           }}
         >
           {il()}
-          {` · Semester Week `}
-          {rl()}
+          {termWeek(profile.termStart) && ` · Semester Week ${termWeek(profile.termStart)}`}
         </p>
         <p
           className="text-xs mt-1.5"
@@ -629,7 +625,7 @@ export function HomeScreen({
                   color: `var(--ink-faint)`,
                 }}
               >
-                {E}d until next income
+                {nextIncome ? `${E}d until next income` : `Add your income in Finance`}
               </div>
             </div>
           </div>

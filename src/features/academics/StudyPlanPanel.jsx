@@ -7,6 +7,7 @@ import { Q } from "../finance/financeLogic.js";
 import { useToast } from "../../lib/contexts.js";
 import { assignmentProgress, daysUntil } from "../../lib/dates.js";
 import { dn } from "../../lib/grades.js";
+import { today } from "../../lib/dataMode.js";
 const Hu = [
   {
     label: `30 mins`,
@@ -101,7 +102,7 @@ export function StudyPlanPanel({
     b = useMemo(() => {
       let e = [];
       for (let t = 0; t < 7; t++) {
-        let n = new Date(`2026-07-22`);
+        let n = today();
         n.setDate(n.getDate() + t);
         let r = g.filter((e) => e.days === t),
           a = n.toISOString().slice(0, 10);
