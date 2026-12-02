@@ -48,6 +48,13 @@ export const today = () => new Date(todayISO());
 /** Today at local noon: for showing the date or weekday, where time zones must not shift the day. */
 export const todayForDisplay = () => new Date(`${todayISO()}T12:00:00`);
 
+/** Days from today up to the end of this month, counting today (at least 1). */
+export function daysLeftInMonth() {
+  const t = today();
+  const end = new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth() + 1, 1));
+  return Math.max(1, Math.round((end - t) / 864e5));
+}
+
 /** Save a new student's set-up and switch to their own data. */
 export function saveOwnSetup(profile) {
   write(`profile`, profile);

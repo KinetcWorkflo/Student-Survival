@@ -84,7 +84,7 @@ import { assignmentProgress, daysUntil, startOfWeekISO } from "./lib/dates.js";
 import { formatMoney } from "./lib/format.js";
 import { dn, fn } from "./lib/grades.js";
 import { usePersistentState } from "./lib/usePersistentState.js";
-import { clearAllData, exampleOr, isExampleData, today } from "./lib/dataMode.js";
+import { clearAllData, daysLeftInMonth, exampleOr, isExampleData, today } from "./lib/dataMode.js";
 export function App({ theme, appearance, setAppearance }) {
   let r = useToast(),
     [i, a] = useState(true),
@@ -424,7 +424,8 @@ export function App({ theme, appearance, setAppearance }) {
     kr = Sr ? Math.max(daysUntil(Sr.nextDate), 0) : 0,
     Ar = Math.max(1, wr - kr),
     jr = (gr + _r) / Ar,
-    Pr = kr > 0 ? yr / kr : yr,
+    // With no income date entered, spread what's left over the rest of this month.
+    Pr = kr > 0 ? yr / kr : Sr ? yr : yr / daysLeftInMonth(),
     [Fr, Lr] = useState(null),
     Rr = Fr === null ? Pr : Fr,
     zr = Rr * 7,
