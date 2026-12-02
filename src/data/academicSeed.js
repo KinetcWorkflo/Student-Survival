@@ -1,0 +1,435 @@
+export const $t = {
+  Macroeconomics: `#2E4CFF`,
+  "Financial Management": `#00A878`,
+  "Business Statistics": `#C77C00`,
+  "Strategic Management": `#7A4CE1`,
+  "Business Elective": `#D14CA8`,
+  "Dissertation Prep": `#E14C4C`,
+  "Personal Tutorial": `#6E7796`,
+};
+export const en = [
+  {
+    id: 1,
+    day: `Mon`,
+    start: `09:00`,
+    end: `11:00`,
+    module: `Macroeconomics`,
+    type: `Lecture`,
+    room: `MB005`,
+    building: `Main Building`,
+  },
+  {
+    id: 2,
+    day: `Mon`,
+    start: `13:00`,
+    end: `14:00`,
+    module: `Personal Tutorial`,
+    type: `Tutorial`,
+    room: `AB210`,
+    building: `Aston Business School`,
+  },
+  {
+    id: 3,
+    day: `Tue`,
+    start: `11:00`,
+    end: `13:00`,
+    module: `Business Statistics`,
+    type: `Seminar`,
+    room: `MB102`,
+    building: `Main Building`,
+  },
+  {
+    id: 4,
+    day: `Wed`,
+    start: `13:00`,
+    end: `15:00`,
+    module: `Strategic Management`,
+    type: `Lecture`,
+    room: `AB110`,
+    building: `Aston Business School`,
+  },
+  {
+    id: 5,
+    day: `Thu`,
+    start: `09:00`,
+    end: `11:00`,
+    module: `Financial Management`,
+    type: `Lab`,
+    room: `IT204`,
+    building: `IT Building`,
+  },
+  {
+    id: 6,
+    day: `Fri`,
+    start: `11:00`,
+    end: `12:00`,
+    module: `Business Elective`,
+    type: `Seminar`,
+    room: `AB305`,
+    building: `Aston Business School`,
+  },
+];
+export const tn = [`Mon`, `Tue`, `Wed`, `Thu`, `Fri`];
+export const nn = [`Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`];
+export const rn = [`Research`, `Planning`, `First Draft`, `Editing`, `Final Checks`, `Submission`];
+export const an = [`Low`, `Medium`, `High`];
+export const on = {
+  Low: {
+    color: `#00A878`,
+    bg: `#DEF7EE`,
+  },
+  Medium: {
+    color: `#C77C00`,
+    bg: `#FBEDD3`,
+  },
+  High: {
+    color: `#E14C4C`,
+    bg: `#FBE6E6`,
+  },
+};
+export const sn = [
+  {
+    id: 1,
+    title: `Macroeconomics Essay – Fiscal Policy`,
+    module: `Macroeconomics`,
+    dueDate: `2026-07-28`,
+    weighting: 30,
+    priority: `High`,
+    stages: {
+      Research: true,
+      Planning: true,
+      "First Draft": true,
+      Editing: false,
+      "Final Checks": false,
+      Submission: false,
+    },
+  },
+  {
+    id: 2,
+    title: `Business Statistics Problem Set 4`,
+    module: `Business Statistics`,
+    dueDate: `2026-07-25`,
+    weighting: 20,
+    priority: `High`,
+    stages: {
+      Research: true,
+      Planning: false,
+      "First Draft": false,
+      Editing: false,
+      "Final Checks": false,
+      Submission: false,
+    },
+  },
+  {
+    id: 3,
+    title: `Strategic Management Case Study`,
+    module: `Strategic Management`,
+    dueDate: `2026-08-05`,
+    weighting: 100,
+    priority: `Medium`,
+    stages: {
+      Research: true,
+      Planning: true,
+      "First Draft": true,
+      Editing: true,
+      "Final Checks": true,
+      Submission: true,
+    },
+  },
+  {
+    id: 4,
+    title: `Financial Management Reading Reflection`,
+    module: `Financial Management`,
+    dueDate: `2026-08-12`,
+    weighting: null,
+    priority: `Low`,
+    stages: {
+      Research: false,
+      Planning: false,
+      "First Draft": false,
+      Editing: false,
+      "Final Checks": false,
+      Submission: false,
+    },
+  },
+];
+export const cn = [`Coursework`, `Exam`, `Presentation`, `Group Project`, `Other`];
+export const ln = [
+  {
+    id: 1,
+    name: `Macroeconomics`,
+    code: `EC1010`,
+    credits: 20,
+    year: `Year 2, Semester 1`,
+    targetGrade: 75,
+    assessments: [
+      {
+        id: 1,
+        name: `Problem Set 1`,
+        type: `Coursework`,
+        weight: 10,
+        dueDate: `2026-06-10`,
+        score: 78,
+      },
+      {
+        id: 2,
+        name: `Midterm Test`,
+        type: `Exam`,
+        weight: 30,
+        dueDate: `2026-06-25`,
+        score: 70,
+      },
+      {
+        id: 3,
+        name: `Final Exam`,
+        type: `Exam`,
+        weight: 60,
+        dueDate: `2026-08-15`,
+        score: null,
+      },
+    ],
+    notes: [
+      {
+        id: 1,
+        title: `Fiscal policy & aggregate demand`,
+        date: `2026-07-10`,
+        summary: `Government spending and taxation shift AD; the multiplier effect depends on the marginal propensity to consume.`,
+      },
+    ],
+    resources: [
+      {
+        id: 1,
+        title: `Lecture slides — Weeks 1–4`,
+        type: `Slides`,
+      },
+      {
+        id: 2,
+        title: `Mankiw ch. 6 — Fiscal Policy`,
+        type: `Reading`,
+      },
+    ],
+  },
+  {
+    id: 2,
+    name: `Financial Management`,
+    code: `AC1020`,
+    credits: 20,
+    year: `Year 2, Semester 1`,
+    targetGrade: 70,
+    assessments: [
+      {
+        id: 1,
+        name: `Case Study`,
+        type: `Coursework`,
+        weight: 25,
+        dueDate: `2026-06-15`,
+        score: 64,
+      },
+      {
+        id: 2,
+        name: `Group Presentation`,
+        type: `Group Project`,
+        weight: 15,
+        dueDate: `2026-07-01`,
+        score: 70,
+      },
+      {
+        id: 3,
+        name: `Final Exam`,
+        type: `Exam`,
+        weight: 60,
+        dueDate: `2026-08-18`,
+        score: null,
+      },
+    ],
+    notes: [
+      {
+        id: 1,
+        title: `NPV vs IRR`,
+        date: `2026-07-05`,
+        summary: `NPV is preferred for mutually exclusive projects; IRR can give multiple roots with unconventional cash flows.`,
+      },
+    ],
+    resources: [
+      {
+        id: 1,
+        title: `Formula sheet — Investment appraisal`,
+        type: `Reference`,
+      },
+    ],
+  },
+  {
+    id: 3,
+    name: `Business Statistics`,
+    code: `MS1030`,
+    credits: 15,
+    year: `Year 2, Semester 2`,
+    targetGrade: 70,
+    assessments: [
+      {
+        id: 1,
+        name: `Coursework`,
+        type: `Coursework`,
+        weight: 30,
+        dueDate: `2026-06-20`,
+        score: 82,
+      },
+      {
+        id: 2,
+        name: `Problem Set 4`,
+        type: `Coursework`,
+        weight: 20,
+        dueDate: `2026-07-25`,
+        score: null,
+      },
+      {
+        id: 3,
+        name: `Final Exam`,
+        type: `Exam`,
+        weight: 50,
+        dueDate: `2026-08-12`,
+        score: null,
+      },
+    ],
+    notes: [
+      {
+        id: 1,
+        title: `Hypothesis testing`,
+        date: `2026-07-08`,
+        summary: `Reject H0 when p < significance level — watch the Type I vs Type II error trade-off.`,
+      },
+    ],
+    resources: [
+      {
+        id: 1,
+        title: `Lecture slides — Regression`,
+        type: `Slides`,
+      },
+      {
+        id: 2,
+        title: `SPSS walkthrough video`,
+        type: `Video`,
+      },
+    ],
+  },
+  {
+    id: 4,
+    name: `Strategic Management`,
+    code: `MG1040`,
+    credits: 20,
+    year: `Year 2, Semester 2`,
+    targetGrade: 65,
+    assessments: [
+      {
+        id: 1,
+        name: `Case Study Report`,
+        type: `Coursework`,
+        weight: 100,
+        dueDate: `2026-08-05`,
+        score: null,
+      },
+    ],
+    notes: [
+      {
+        id: 1,
+        title: `Porter's Five Forces`,
+        date: `2026-07-12`,
+        summary: `Use to assess industry attractiveness — supplier/buyer power, threat of entry, substitutes, and rivalry.`,
+      },
+    ],
+    resources: [
+      {
+        id: 1,
+        title: `Case study pack`,
+        type: `Reading`,
+      },
+    ],
+  },
+  {
+    id: 5,
+    name: `Business Elective`,
+    code: `BE1050`,
+    credits: 15,
+    year: `Year 2, Semester 1`,
+    targetGrade: 65,
+    assessments: [
+      {
+        id: 1,
+        name: `Reflective Journal`,
+        type: `Coursework`,
+        weight: 40,
+        dueDate: `2026-07-20`,
+        score: 81,
+      },
+      {
+        id: 2,
+        name: `Final Presentation`,
+        type: `Presentation`,
+        weight: 60,
+        dueDate: `2026-08-10`,
+        score: null,
+      },
+    ],
+    notes: [],
+    resources: [
+      {
+        id: 1,
+        title: `Elective handbook`,
+        type: `Reference`,
+      },
+    ],
+  },
+  {
+    id: 6,
+    name: `Dissertation Prep`,
+    code: `RS1060`,
+    credits: 10,
+    year: `Year 2, Semester 2`,
+    targetGrade: 60,
+    assessments: [
+      {
+        id: 1,
+        name: `Research Proposal`,
+        type: `Coursework`,
+        weight: 50,
+        dueDate: `2026-07-30`,
+        score: 59,
+      },
+      {
+        id: 2,
+        name: `Literature Review Draft`,
+        type: `Coursework`,
+        weight: 50,
+        dueDate: `2026-08-20`,
+        score: null,
+      },
+    ],
+    notes: [
+      {
+        id: 1,
+        title: `Research question refinement`,
+        date: `2026-07-14`,
+        summary: `Narrow the scope to a single testable question with a clear methodology.`,
+      },
+    ],
+    resources: [],
+  },
+];
+export const un = [
+  {
+    label: `First`,
+    min: 70,
+  },
+  {
+    label: `2:1`,
+    min: 60,
+  },
+  {
+    label: `2:2`,
+    min: 50,
+  },
+  {
+    label: `Third`,
+    min: 40,
+  },
+];
