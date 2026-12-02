@@ -1,15 +1,19 @@
 // Premium subscription state for the app.
 //
 // Two modes:
-// - "stripe" (VITE_BILLING_MODE=stripe): real payments through Stripe Checkout,
-//   via the serverless functions in /api/billing. Status is re-read from Stripe
-//   on launch, so renewals, cancellations and failed payments are picked up.
-// - "demo" (default): no payment provider. Premium is a local switch, and the UI
-//   says plainly that no payment is taken. Used for local dev and static hosting.
+// - "free" (default): the app is free. Every tool is unlocked for everyone and
+//   there is no Premium screen, price or upgrade prompt anywhere.
+// - "stripe" (VITE_BILLING_MODE=stripe): the paid tools sit behind a Premium
+//   subscription taken through Stripe Checkout, via the serverless functions in
+//   /api/billing. Status is re-read from Stripe on launch, so renewals,
+//   cancellations and failed payments are picked up.
 import { useCallback, useEffect, useRef, useState } from "react";
 import { usePersistentState } from "./usePersistentState.js";
 
-export const BILLING_MODE = import.meta.env.VITE_BILLING_MODE === "stripe" ? "stripe" : "demo";
+export const BILLING_MODE = import.meta.env.VITE_BILLING_MODE === "stripe" ? "stripe" : "free";
+
+/** True when there is a paid plan to show (Stripe mode). False: the app is entirely free. */
+export const PAID_PLANS = BILLING_MODE === "stripe";
 
 /**
  * True when this page load is a redirect back from Stripe Checkout or the billing
@@ -41,12 +45,11 @@ async function post(path, body) {
 const isPremium = (b) => Boolean(b?.premium) && (!b.periodEnd || b.periodEnd > Date.now());
 
 /**
- * Returns { mode, plan, details, busy, startCheckout(plan), manage(), setDemoPlan(plan) }.
+ * Returns { mode, plan, details, busy, startCheckout(plan), manage(), setDemoPlan() }.
  * `plan` is "Premium" or "Free". `details` holds the Stripe status, billing period and renewal date.
  * `notify(message, { tone })` is the app's toast function.
  */
 export function useBilling(notify) {
-  const [demoPlan, setDemoPlan] = usePersistentState("subscriptionPlan", "Free");
   const [billing, setBilling] = usePersistentState("billing", null);
   const [busy, setBusy] = useState(false);
   const notifyRef = useRef(notify);
@@ -147,14 +150,9 @@ export function useBilling(notify) {
     }
   }, [billing]);
 
-  if (BILLING_MODE === "demo") {
-    return {
-      mode: "demo",
-      plan: demoPlan === "Premium" ? "Premium" : "Free",
-      details: null,
-      busy: false,
-      setDemoPlan,
-    };
+  if (!PAID_PLANS) {
+    // Free app: everything that used to be Premium is unlocked.
+    return { mode: "free", plan: "Premium", details: null, busy: false, setDemoPlan: () => {} };
   }
   return {
     mode: "stripe",

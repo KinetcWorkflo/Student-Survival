@@ -78,7 +78,7 @@ import { SettingsScreen } from "./features/settings/SettingsScreen.jsx";
 import { TodayScreen } from "./features/today/TodayScreen.jsx";
 import { YourYearScreen } from "./features/year/YourYearScreen.jsx";
 import { Dr, Er, Ir, Mr, Nr, Or, Tr, br } from "./features/year/academicPhase.js";
-import { returningFromStripe, useBilling } from "./lib/billing.js";
+import { PAID_PLANS, returningFromStripe, useBilling } from "./lib/billing.js";
 import { PlanContext, useToast } from "./lib/contexts.js";
 import { assignmentProgress, daysUntil, startOfWeekISO } from "./lib/dates.js";
 import { formatMoney } from "./lib/format.js";
@@ -1576,6 +1576,7 @@ export function App({ theme, appearance, setAppearance }) {
                     />
                   );
                 case `subscription`:
+                  if (!PAID_PLANS) return null;
                   return (
                     <PremiumScreen
                       subscriptionPlan={Vt}
@@ -1733,13 +1734,15 @@ export function App({ theme, appearance, setAppearance }) {
                       {e.label}
                     </div>
                   ))}
-                <div
-                  className={`ss-nav-link ${o === ac.key ? `active` : ``}`}
-                  onClick={() => Ei(ac.key)}
-                >
-                  <ac.icon size={17} />
-                  {ac.label}
-                </div>
+                {PAID_PLANS && (
+                  <div
+                    className={`ss-nav-link ${o === ac.key ? `active` : ``}`}
+                    onClick={() => Ei(ac.key)}
+                  >
+                    <ac.icon size={17} />
+                    {ac.label}
+                  </div>
+                )}
                 <div
                   className={`ss-nav-link ${o === `settings` ? `active` : ``}`}
                   onClick={() => Ei(`settings`)}

@@ -1,3 +1,4 @@
+import { PAID_PLANS } from "../../lib/billing.js";
 export const Nf = [
   {
     q: `Setting up your first budget`,
@@ -21,7 +22,7 @@ export const Nf = [
   },
   {
     q: `Talking to a Mentor`,
-    a: `Menu › Mentors (Premium). Pick the area, ask in your own words. Answers are drawn from your own figures — type "end chat" whenever you're done and the conversation clears.`,
+    a: `Menu › Mentors${PAID_PLANS ? ` (Premium)` : ``}. Pick the area, ask in your own words. Answers are drawn from your own figures — type "end chat" whenever you're done and the conversation clears.`,
   },
 ];
 export const Pf = [
@@ -116,10 +117,14 @@ export const Lf = [
     `Your account`,
     `Your data lives on your device. That means you are responsible for it — if you clear your browser storage or lose the device, there is no copy for us to restore. Download My Data is the backup.`,
   ],
-  [
-    `Premium`,
-    `Premium unlocks the analysis layer. Everything that records your life stays free, permanently. You can cancel at any time and keep every piece of data you have entered.`,
-  ],
+  ...(PAID_PLANS
+    ? [
+        [
+          `Premium`,
+          `Premium unlocks the analysis layer. Everything that records your life stays free, permanently. You can cancel at any time and keep every piece of data you have entered.`,
+        ],
+      ]
+    : []),
   [
     `Changes`,
     `If these terms change, the version in the app changes with them. There is no other copy.`,

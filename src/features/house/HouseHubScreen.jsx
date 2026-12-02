@@ -23,6 +23,7 @@ import { $ } from "../health/ExercisePlan.jsx";
 import { ar, cr, dr, fr, lr, nr, or, rr, sr, ur } from "./houseMoney.js";
 import { useToast } from "../../lib/contexts.js";
 import { formatMoney } from "../../lib/format.js";
+import { PAID_PLANS } from "../../lib/billing.js";
 export function HouseHubScreen({ state, setState, onOpen }) {
   let r = useToast(),
     [i, a] = useState(`Money`),
@@ -93,7 +94,10 @@ export function HouseHubScreen({ state, setState, onOpen }) {
   }
   return (
     <div className="ss-fade-in space-y-5">
-      <SectionHeader eyebrow="Premium · shared money, shared jobs" title="House Hub" />
+      <SectionHeader
+        eyebrow={PAID_PLANS ? `Premium · shared money, shared jobs` : `Shared money, shared jobs`}
+        title="House Hub"
+      />
       <PillTabs options={[`Money`, `Rota`, `Projects`]} active={i} onChange={a} />
       {i === `Money` && O()}
       {i === `Rota` && k()}
