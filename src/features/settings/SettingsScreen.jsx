@@ -51,6 +51,7 @@ import { $ } from "../health/ExercisePlan.jsx";
 import { Ff, If, Lf, Nf, Pf } from "./settingsContent.js";
 import { useToast } from "../../lib/contexts.js";
 import { formatMoney } from "../../lib/format.js";
+import { PAID_PLANS } from "../../lib/billing.js";
 function exportData(e) {
   let t = {};
   for (let e = 0; e < localStorage.length; e++) {
@@ -313,35 +314,37 @@ export function SettingsScreen({
           onChange={(e) => O(`monthlyReviews`, e)}
         />
       </SettingsGroup>
-      <SettingsGroup icon={SparklesIcon} title="Premium" index={3}>
-        <SettingsRow
-          icon={SparklesIcon}
-          label="Current plan"
-          value={D ? `Premium` : `Free`}
-          chevron={false}
-        />
-        {D ? (
+      {PAID_PLANS && (
+        <SettingsGroup icon={SparklesIcon} title="Premium" index={3}>
           <SettingsRow
-            icon={CreditCardIcon}
-            label="Manage subscription"
-            desc="Change or cancel your plan"
-            onClick={() => goTo(`subscription`)}
+            icon={SparklesIcon}
+            label="Current plan"
+            value={D ? `Premium` : `Free`}
+            chevron={false}
           />
-        ) : (
+          {D ? (
+            <SettingsRow
+              icon={CreditCardIcon}
+              label="Manage subscription"
+              desc="Change or cancel your plan"
+              onClick={() => goTo(`subscription`)}
+            />
+          ) : (
+            <SettingsRow
+              icon={CreditCardIcon}
+              label="Upgrade to Premium"
+              desc="Assistant, Lifestyle Progress, Insights, Mentors and the calculators"
+              onClick={() => goTo(`subscription`)}
+            />
+          )}
           <SettingsRow
-            icon={CreditCardIcon}
-            label="Upgrade to Premium"
-            desc="Assistant, Lifestyle Progress, Insights, Mentors and the calculators"
-            onClick={() => goTo(`subscription`)}
+            icon={RefreshCwIcon}
+            label="Restore purchases"
+            desc="If you've paid before and the app doesn't know"
+            onClick={() => j(`restore`)}
           />
-        )}
-        <SettingsRow
-          icon={RefreshCwIcon}
-          label="Restore purchases"
-          desc="If you've paid before and the app doesn't know"
-          onClick={() => j(`restore`)}
-        />
-      </SettingsGroup>
+        </SettingsGroup>
+      )}
       <SettingsGroup
         icon={GlobeIcon}
         title="Preferences"

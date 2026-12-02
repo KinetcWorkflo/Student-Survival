@@ -61,6 +61,7 @@ import { $i } from "../insights/insights.js";
 import { yf } from "../notifications/NotificationCentre.jsx";
 import { useToast } from "../../lib/contexts.js";
 import { sumBy, unique } from "../../lib/format.js";
+import { PAID_PLANS } from "../../lib/billing.js";
 const $d = [`Dashboard`, `Plans`, `Pantry`, `Meals`, `Templates`, `Compare`, `History`];
 const ef = {
   trend: TrendingUpIcon,
@@ -293,7 +294,10 @@ export function GroceryKitScreen({ state, setState, transactions, goToBudget }) 
   }
   return (
     <div className="ss-fade-in space-y-5">
-      <SectionHeader eyebrow="Premium · your food shop, planned" title="Student Grocery Kit" />
+      <SectionHeader
+        eyebrow={PAID_PLANS ? `Premium · your food shop, planned` : `Your food shop, planned`}
+        title="Student Grocery Kit"
+      />
       <PillTabs options={$d} active={a} onChange={o} />
       {a === `Dashboard` && de()}
       {a === `Plans` && me()}

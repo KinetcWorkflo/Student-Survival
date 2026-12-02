@@ -78,13 +78,13 @@ import { SettingsScreen } from "./features/settings/SettingsScreen.jsx";
 import { TodayScreen } from "./features/today/TodayScreen.jsx";
 import { YourYearScreen } from "./features/year/YourYearScreen.jsx";
 import { Dr, Er, Ir, Mr, Nr, Or, Tr, br } from "./features/year/academicPhase.js";
-import { returningFromStripe, useBilling } from "./lib/billing.js";
+import { PAID_PLANS, returningFromStripe, useBilling } from "./lib/billing.js";
 import { PlanContext, useToast } from "./lib/contexts.js";
 import { assignmentProgress, daysUntil, startOfWeekISO } from "./lib/dates.js";
 import { formatMoney } from "./lib/format.js";
 import { dn, fn } from "./lib/grades.js";
 import { usePersistentState } from "./lib/usePersistentState.js";
-import { clearAllData, exampleOr, isExampleData, today } from "./lib/dataMode.js";
+import { clearAllData, daysLeftInMonth, exampleOr, isExampleData, today } from "./lib/dataMode.js";
 export function App({ theme, appearance, setAppearance }) {
   let r = useToast(),
     [i, a] = useState(true),
@@ -424,7 +424,8 @@ export function App({ theme, appearance, setAppearance }) {
     kr = Sr ? Math.max(daysUntil(Sr.nextDate), 0) : 0,
     Ar = Math.max(1, wr - kr),
     jr = (gr + _r) / Ar,
-    Pr = kr > 0 ? yr / kr : yr,
+    // With no income date entered, spread what's left over the rest of this month.
+    Pr = kr > 0 ? yr / kr : Sr ? yr : yr / daysLeftInMonth(),
     [Fr, Lr] = useState(null),
     Rr = Fr === null ? Pr : Fr,
     zr = Rr * 7,
@@ -1575,6 +1576,7 @@ export function App({ theme, appearance, setAppearance }) {
                     />
                   );
                 case `subscription`:
+                  if (!PAID_PLANS) return null;
                   return (
                     <PremiumScreen
                       subscriptionPlan={Vt}
@@ -1732,13 +1734,15 @@ export function App({ theme, appearance, setAppearance }) {
                       {e.label}
                     </div>
                   ))}
-                <div
-                  className={`ss-nav-link ${o === ac.key ? `active` : ``}`}
-                  onClick={() => Ei(ac.key)}
-                >
-                  <ac.icon size={17} />
-                  {ac.label}
-                </div>
+                {PAID_PLANS && (
+                  <div
+                    className={`ss-nav-link ${o === ac.key ? `active` : ``}`}
+                    onClick={() => Ei(ac.key)}
+                  >
+                    <ac.icon size={17} />
+                    {ac.label}
+                  </div>
+                )}
                 <div
                   className={`ss-nav-link ${o === `settings` ? `active` : ``}`}
                   onClick={() => Ei(`settings`)}

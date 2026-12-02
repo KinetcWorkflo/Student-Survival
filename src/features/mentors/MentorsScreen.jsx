@@ -14,6 +14,7 @@ import { Q } from "../finance/financeLogic.js";
 import { _c, cc, lc, vc } from "./mentorContent.js";
 import { Cc, Dc, Ec, Oc, Tc, kc, wc } from "./mentorEngine.js";
 import { usePersistentState } from "../../lib/usePersistentState.js";
+import { PAID_PLANS } from "../../lib/billing.js";
 function ChatBubble({ role, text, meta: n }) {
   let r = role === `mentor`;
   return (
@@ -55,7 +56,10 @@ function ChatBubble({ role, text, meta: n }) {
 export function MentorsScreen({ goToMentor, savedAdvice, setSavedAdvice }) {
   return (
     <div className="space-y-6">
-      <SectionHeader eyebrow="Included with Premium" title="Your Mentors" />
+      <SectionHeader
+        eyebrow={PAID_PLANS ? `Included with Premium` : `Advice built on your own numbers`}
+        title="Your Mentors"
+      />
       <p
         className="text-sm"
         style={{

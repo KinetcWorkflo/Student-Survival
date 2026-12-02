@@ -1,6 +1,6 @@
 # Student Survival
 
-A budget and uni-life companion for students: finance, academics, career, health and wellbeing, notes, events and a set of premium planning tools. Everything runs in the browser and is saved to `localStorage` (keys prefixed `unovia:`). The only server code is four small payment functions in `api/billing/` for Premium subscriptions through Stripe.
+A budget and uni-life companion for students: finance, academics, career, health and wellbeing, notes, events and a set of premium planning tools. Everything runs in the browser and is saved to `localStorage` (keys prefixed `unovia:`). The only server code is four small payment functions in `api/billing/`, used only if a paid Premium plan is switched on (see Payments).
 
 ## Run it
 
@@ -33,10 +33,14 @@ There are no real accounts yet. "Sign out" returns to a welcome-back screen on t
 
 ## Payments (Stripe)
 
-Premium costs £3.99 a month or £29.99 a year. The app has two billing modes:
+The app is **free**: every tool is unlocked for everyone, and there is no Premium screen, price or upgrade prompt. That is the default (`VITE_BILLING_MODE` unset).
 
-- **Demo** (the default): there's no payment provider. Premium is a local switch, and the app says "no payment is taken". This is what `npm run dev` and any static host give you.
-- **Stripe** (`VITE_BILLING_MODE=stripe`): real subscriptions through Stripe Checkout, with Stripe's billing portal for cancelling, switching plan, updating the card and viewing invoices.
+The Stripe subscription code is kept, switched off, so a paid Premium plan (£3.99 a month or £29.99 a year) can be brought back later:
+
+- **Free** (default): no paid plan anywhere in the app.
+- **Stripe** (`VITE_BILLING_MODE=stripe`): the Premium tools (Assistant, Insights, Mentors, calculators and the rest) go behind a subscription taken through Stripe Checkout, with Stripe's billing portal for cancelling, switching plan, updating the card and viewing invoices.
+
+The rest of this section applies only to Stripe mode.
 
 How it works:
 
@@ -56,7 +60,7 @@ There is no database, so Stripe is the source of truth. The server logic is in `
 3. In Vercel → Settings → Environment Variables, set everything in [`.env.example`](.env.example): `VITE_BILLING_MODE=stripe`, `STRIPE_SECRET_KEY`, `STRIPE_PRICE_MONTHLY`, `STRIPE_PRICE_ANNUAL`, `ENTITLEMENT_SECRET` (32+ random characters) and `APP_URL`. Redeploy so the `VITE_` variable is built in.
 4. Test with card `4242 4242 4242 4242`, any future date and any CVC. Then swap in live keys and live price ids.
 
-For local testing of the payment flow, copy `.env.example` to `.env.local`, fill it in, and run `npx vercel dev`. The plain `npm run dev` has no `/api` routes, so stay in demo mode there.
+For local testing of the payment flow, copy `.env.example` to `.env.local`, fill it in, and run `npx vercel dev`. The plain `npm run dev` has no `/api` routes, so leave `VITE_BILLING_MODE` unset there (free mode).
 
 **Known limits:**
 
