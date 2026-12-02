@@ -77,6 +77,7 @@ import { SettingsScreen } from "./features/settings/SettingsScreen.jsx";
 import { TodayScreen } from "./features/today/TodayScreen.jsx";
 import { YourYearScreen } from "./features/year/YourYearScreen.jsx";
 import { Dr, Er, Ir, Mr, Nr, Or, Tr, br } from "./features/year/academicPhase.js";
+import { returningFromStripe, useBilling } from "./lib/billing.js";
 import { PlanContext, useToast } from "./lib/contexts.js";
 import { assignmentProgress, daysUntil, startOfWeekISO } from "./lib/dates.js";
 import { formatMoney } from "./lib/format.js";
@@ -84,8 +85,8 @@ import { dn, fn } from "./lib/grades.js";
 import { usePersistentState } from "./lib/usePersistentState.js";
 export function App({ theme, appearance, setAppearance }) {
   let r = useToast(),
-    [i, a] = useState(false),
-    [o, s] = useState(`home`),
+    [i, a] = useState(returningFromStripe),
+    [o, s] = useState(() => (returningFromStripe() ? `subscription` : `home`)),
     [c, l] = useState(false),
     [u, d] = usePersistentState(`profile`, {
       name: `Alex Morgan`,
@@ -249,7 +250,9 @@ export function App({ theme, appearance, setAppearance }) {
       }),
       [Lt],
     ),
-    [Vt, Ht] = usePersistentState(`subscriptionPlan`, `Free`),
+    billing = useBilling(r),
+    Vt = billing.plan,
+    Ht = billing.setDemoPlan,
     [Ut, Wt] = useState(`Overview`),
     [Kt, qt] = useState(`Overview`),
     [Yt, Xt] = useState(`Overview`),
@@ -836,7 +839,9 @@ export function App({ theme, appearance, setAppearance }) {
           <div key={o === `mentorchat` ? `mentorchat-${$n}` : o}>
             {(() => {
               if (!_i && B.includes(o)) {
-                return <PremiumScreen subscriptionPlan={Vt} setSubscriptionPlan={Ht} />;
+                return (
+                  <PremiumScreen subscriptionPlan={Vt} setSubscriptionPlan={Ht} billing={billing} />
+                );
               }
               switch (o) {
                 case `home`:
@@ -1534,7 +1539,13 @@ export function App({ theme, appearance, setAppearance }) {
                     />
                   );
                 case `subscription`:
-                  return <PremiumScreen subscriptionPlan={Vt} setSubscriptionPlan={Ht} />;
+                  return (
+                    <PremiumScreen
+                      subscriptionPlan={Vt}
+                      setSubscriptionPlan={Ht}
+                      billing={billing}
+                    />
+                  );
                 default:
                   return null;
               }

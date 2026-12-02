@@ -103,24 +103,34 @@ const jf = [
     premium: true,
   },
 ];
-export function PremiumScreen({ subscriptionPlan, setSubscriptionPlan }) {
+export function PremiumScreen({ subscriptionPlan, setSubscriptionPlan, billing }) {
   let n = useToast(),
     [r, i] = useState(`monthly`),
     a = subscriptionPlan === `Premium`,
     o = Ef[r],
-    s = new Date(new Date($).getTime() + (r === `annual` ? 365 : 30) * 864e5),
+    stripeMode = billing?.mode === `stripe`,
+    details = billing?.details,
+    s =
+      stripeMode && details?.periodEnd
+        ? new Date(details.periodEnd)
+        : new Date(new Date($).getTime() + (r === `annual` ? 365 : 30) * 864e5),
     c = () => {
+      if (stripeMode) {
+        billing.startCheckout(r);
+        return;
+      }
       setSubscriptionPlan(`Premium`);
-      n(
-        `Premium started — ${r === `annual` ? `billed yearly` : `billed monthly`}. Cancel any time.`,
-        {
-          tone: `default`,
-        },
-      );
+      n(`Demo mode — Premium switched on. No payment was taken.`, {
+        tone: `default`,
+      });
     },
     l = () => {
+      if (stripeMode) {
+        billing.manage();
+        return;
+      }
       setSubscriptionPlan(`Free`);
-      n(`Cancelled — you're back on Free and keep all your data.`, {
+      n(`Premium switched off — you're back on Free and keep all your data.`, {
         tone: `default`,
       });
     },
@@ -379,7 +389,7 @@ export function PremiumScreen({ subscriptionPlan, setSubscriptionPlan }) {
                   color: `var(--ink-soft)`,
                 }}
               >
-                {`Renews `}
+                {stripeMode && details?.cancelAtPeriodEnd ? `Ends ` : `Renews `}
                 {formatLongDate(s)}
               </div>
               <button
@@ -388,14 +398,19 @@ export function PremiumScreen({ subscriptionPlan, setSubscriptionPlan }) {
                   color: `var(--coral)`,
                 }}
                 onClick={l}
+                disabled={billing?.busy}
               >
-                Cancel subscription
+                {stripeMode ? `Manage or cancel subscription` : `Switch off Premium (demo)`}
               </button>
             </>
           ) : (
             <>
-              <button className="ss-btn-primary w-full ss-focus" onClick={c}>
-                Start Premium
+              <button
+                className="ss-btn-primary w-full ss-focus"
+                onClick={c}
+                disabled={billing?.busy}
+              >
+                {billing?.busy ? `Opening secure checkout…` : `Start Premium`}
               </button>
               <div
                 className="text-xs text-center mt-2"
@@ -403,8 +418,9 @@ export function PremiumScreen({ subscriptionPlan, setSubscriptionPlan }) {
                   color: `var(--ink-faint)`,
                 }}
               >
-                {`Cancel anytime · `}
-                {o.note}
+                {stripeMode
+                  ? `Secure payment by Stripe · Cancel anytime · ${o.note}`
+                  : `Demo mode — no payment is taken`}
               </div>
             </>
           )}

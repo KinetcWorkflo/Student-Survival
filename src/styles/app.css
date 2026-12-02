@@ -1,4 +1,9 @@
-.ss-root { --font-display: 'Space Grotesk', sans-serif; --font-body: 'Inter', sans-serif; --font-mono: 'IBM Plex Mono', monospace; font-family: var(--font-body); }
+.ss-root {
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+  font-family: var(--font-body);
+}
 
 /* KW gold on near-black. The gold is the house colour of the brand and carries
  * across every product; the rest of the palette is tuned per app.
@@ -27,18 +32,32 @@
  * --on-accent exists because gold is a light colour. White text on gold is
  * about 1.8:1 and unreadable; the near-black reads at roughly 11:1. */
 .ss-root.theme-dark {
-  --bg: #05070E; --surface: #0B0F1A; --surface-alt: #131A28; --border: #1E2839;
-  --ink: #F2F6FF; --ink-soft: #9BA8BF; --ink-faint: #5F6D85;
-  --navy: #F0DFA8; --cobalt: #E8C46A; --cobalt-soft: rgba(232,196,106,0.15); --on-accent: #0A0D14;
-  --skyblue: #6FC3FF; --skyblue-soft: rgba(111,195,255,0.14);
-  --mint: #2BE59B; --mint-soft: rgba(43,229,155,0.13); --coral: #FF5C6C; --coral-soft: rgba(255,92,108,0.14);
-  --amber: #FF8A3D; --amber-soft: rgba(255,138,61,0.14); --ring-track: #1A2130;
-  --shadow: 0 1px 2px rgba(0,0,0,0.6), 0 14px 34px -16px rgba(0,0,0,0.9);
-  --shadow-lift: 0 24px 52px -18px rgba(0,0,0,0.95);
+  --bg: #05070e;
+  --surface: #0b0f1a;
+  --surface-alt: #131a28;
+  --border: #1e2839;
+  --ink: #f2f6ff;
+  --ink-soft: #9ba8bf;
+  --ink-faint: #5f6d85;
+  --navy: #f0dfa8;
+  --cobalt: #e8c46a;
+  --cobalt-soft: rgba(232, 196, 106, 0.15);
+  --on-accent: #0a0d14;
+  --skyblue: #6fc3ff;
+  --skyblue-soft: rgba(111, 195, 255, 0.14);
+  --mint: #2be59b;
+  --mint-soft: rgba(43, 229, 155, 0.13);
+  --coral: #ff5c6c;
+  --coral-soft: rgba(255, 92, 108, 0.14);
+  --amber: #ff8a3d;
+  --amber-soft: rgba(255, 138, 61, 0.14);
+  --ring-track: #1a2130;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.6), 0 14px 34px -16px rgba(0, 0, 0, 0.9);
+  --shadow-lift: 0 24px 52px -18px rgba(0, 0, 0, 0.95);
   /* The glow only exists in dark. In light it resolves to nothing, so a single
      class can be used on both themes without a second set of rules. */
-  --glow: 0 0 0 1px rgba(232,196,106,0.30), 0 0 26px -6px rgba(232,196,106,0.55);
-  --glow-soft: 0 0 20px -8px rgba(232,196,106,0.5);
+  --glow: 0 0 0 1px rgba(232, 196, 106, 0.3), 0 0 26px -6px rgba(232, 196, 106, 0.55);
+  --glow-soft: 0 0 20px -8px rgba(232, 196, 106, 0.5);
 }
 .ss-root.theme-light {
   /* Light is a pale version of the same brand, not a different one. Gold at its
@@ -46,71 +65,297 @@
      to a bronze that keeps the hue and clears 4.5:1 on both white and the page
      background. Warning stays a distinctly redder orange for the same reason it
      does in dark. */
-  --bg: #FAF7F0; --surface: #FFFFFF; --surface-alt: #F3EEE2; --border: #E5DCC8;
-  --ink: #12100A; --ink-soft: #5A5344; --ink-faint: #8A8271;
-  --navy: #4A3A0E; --cobalt: #8A6510; --cobalt-soft: #F6EDD6; --on-accent: #FFFFFF;
-  --skyblue: #2E6FD4; --skyblue-soft: #E7EFFC;
-  --mint: #00875F; --mint-soft: #DDF3EA; --coral: #C93030; --coral-soft: #FBE4E4;
-  --amber: #B34A00; --amber-soft: #FBE7D6; --ring-track: #EAE2D0;
-  --shadow: 0 1px 2px rgba(40,30,5,0.05), 0 8px 24px -12px rgba(40,30,5,0.16);
-  --shadow-lift: 0 20px 40px -18px rgba(40,30,5,0.3);
-  --glow: none; --glow-soft: none;
+  --bg: #faf7f0;
+  --surface: #ffffff;
+  --surface-alt: #f3eee2;
+  --border: #e5dcc8;
+  --ink: #12100a;
+  --ink-soft: #5a5344;
+  --ink-faint: #8a8271;
+  --navy: #4a3a0e;
+  --cobalt: #8a6510;
+  --cobalt-soft: #f6edd6;
+  --on-accent: #ffffff;
+  --skyblue: #2e6fd4;
+  --skyblue-soft: #e7effc;
+  --mint: #00875f;
+  --mint-soft: #ddf3ea;
+  --coral: #c93030;
+  --coral-soft: #fbe4e4;
+  --amber: #b34a00;
+  --amber-soft: #fbe7d6;
+  --ring-track: #eae2d0;
+  --shadow: 0 1px 2px rgba(40, 30, 5, 0.05), 0 8px 24px -12px rgba(40, 30, 5, 0.16);
+  --shadow-lift: 0 20px 40px -18px rgba(40, 30, 5, 0.3);
+  --glow: none;
+  --glow-soft: none;
 }
 
-.ss-root { background: var(--bg); color: var(--ink); min-height: 100vh; transition: background .25s ease, color .25s ease; }
-.ss-display { font-family: var(--font-display); letter-spacing: -0.01em; }
-.ss-mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.ss-root {
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
+}
+.ss-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+.ss-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
 
-.ss-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--shadow); }
-.ss-card-hover { transition: transform .18s ease, box-shadow .18s ease; }
-.ss-card-hover:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); }
+.ss-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+.ss-card-hover {
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
+}
+.ss-card-hover:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lift);
+}
 
-.ss-input { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 12px; color: var(--ink); font-family: var(--font-body); padding: 10px 12px; font-size: 14px; outline: none; transition: border-color .15s ease, box-shadow .15s ease; width: 100%; }
-.ss-input:focus { border-color: var(--cobalt); box-shadow: 0 0 0 3px var(--cobalt-soft); }
-.ss-input::placeholder { color: var(--ink-faint); }
+.ss-input {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--ink);
+  font-family: var(--font-body);
+  padding: 10px 12px;
+  font-size: 14px;
+  outline: none;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+  width: 100%;
+}
+.ss-input:focus {
+  border-color: var(--cobalt);
+  box-shadow: 0 0 0 3px var(--cobalt-soft);
+}
+.ss-input::placeholder {
+  color: var(--ink-faint);
+}
 
-.ss-range { -webkit-appearance: none; width: 100%; height: 6px; border-radius: 999px; background: var(--ring-track); outline: none; }
-.ss-range::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%; background: var(--cobalt); border: 3px solid var(--surface); box-shadow: 0 1px 4px rgba(0,0,0,0.3); cursor: pointer; transition: transform .12s ease; }
-.ss-range::-webkit-slider-thumb:hover { transform: scale(1.15); }
-.ss-range::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--cobalt); border: 3px solid var(--surface); cursor: pointer; }
+.ss-range {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--ring-track);
+  outline: none;
+}
+.ss-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--cobalt);
+  border: 3px solid var(--surface);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+.ss-range::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+.ss-range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--cobalt);
+  border: 3px solid var(--surface);
+  cursor: pointer;
+}
 
-.ss-btn-primary { background: var(--cobalt); color: var(--on-accent); border-radius: 12px; font-family: var(--font-body); font-weight: 600; font-size: 14px; padding: 10px 16px; border: none; cursor: pointer; transition: transform .1s ease, opacity .15s ease, box-shadow .15s ease; }
+.ss-btn-primary {
+  background: var(--cobalt);
+  color: var(--on-accent);
+  border-radius: 12px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 14px;
+  padding: 10px 16px;
+  border: none;
+  cursor: pointer;
+  transition:
+    transform 0.1s ease,
+    opacity 0.15s ease,
+    box-shadow 0.15s ease;
+}
 /* The primary action carries a faint electric edge at rest on dark, so the one
    thing worth tapping is findable without reading the screen. Resolves to
    nothing on light, where a glow would just look like a printing error. */
-.ss-btn-primary { box-shadow: var(--glow-soft); }
-.ss-btn-primary:hover { opacity: 0.92; box-shadow: 0 8px 22px -8px var(--cobalt), var(--glow-soft); }
-.ss-btn-primary:active { transform: scale(0.97); }
-.ss-btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+.ss-btn-primary {
+  box-shadow: var(--glow-soft);
+}
+.ss-btn-primary:hover {
+  opacity: 0.92;
+  box-shadow:
+    0 8px 22px -8px var(--cobalt),
+    var(--glow-soft);
+}
+.ss-btn-primary:active {
+  transform: scale(0.97);
+}
+.ss-btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
 
-.ss-btn-ghost { background: var(--surface-alt); color: var(--ink); border-radius: 12px; font-family: var(--font-body); font-weight: 600; font-size: 14px; padding: 10px 16px; border: 1px solid var(--border); cursor: pointer; transition: background .15s ease, transform .1s ease; }
-.ss-btn-ghost:hover { background: var(--border); }
-.ss-btn-ghost:active { transform: scale(0.97); }
+.ss-btn-ghost {
+  background: var(--surface-alt);
+  color: var(--ink);
+  border-radius: 12px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 14px;
+  padding: 10px 16px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    transform 0.1s ease;
+}
+.ss-btn-ghost:hover {
+  background: var(--border);
+}
+.ss-btn-ghost:active {
+  transform: scale(0.97);
+}
 
-.ss-icon-btn { transition: background .15s ease, transform .1s ease, color .15s ease; }
-.ss-icon-btn:hover { background: var(--surface-alt); }
-.ss-icon-btn:active { transform: scale(0.9); }
+.ss-icon-btn {
+  transition:
+    background 0.15s ease,
+    transform 0.1s ease,
+    color 0.15s ease;
+}
+.ss-icon-btn:hover {
+  background: var(--surface-alt);
+}
+.ss-icon-btn:active {
+  transform: scale(0.9);
+}
 
-.ss-nav-link { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 12px; color: var(--ink-soft); font-weight: 500; font-size: 14px; cursor: pointer; transition: background .15s ease, color .15s ease, transform .1s ease; white-space: nowrap; }
-.ss-nav-link:hover { background: var(--surface-alt); color: var(--ink); }
-.ss-nav-link:active { transform: scale(0.98); }
-.ss-nav-link.active { background: var(--cobalt-soft); color: var(--cobalt); font-weight: 600; }
+.ss-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  color: var(--ink-soft);
+  font-weight: 500;
+  font-size: 14px;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease,
+    transform 0.1s ease;
+  white-space: nowrap;
+}
+.ss-nav-link:hover {
+  background: var(--surface-alt);
+  color: var(--ink);
+}
+.ss-nav-link:active {
+  transform: scale(0.98);
+}
+.ss-nav-link.active {
+  background: var(--cobalt-soft);
+  color: var(--cobalt);
+  font-weight: 600;
+}
 
-.ss-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; transition: transform .15s ease; }
+.ss-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  transition: transform 0.15s ease;
+}
 
-.ss-scroll::-webkit-scrollbar { height: 6px; width: 6px; }
-.ss-scroll::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+.ss-scroll::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+.ss-scroll::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 999px;
+}
 
-.ss-fade-in { animation: ssFadeIn .35s ease both; }
-@keyframes ssFadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-.ss-pop { animation: ssPop .35s cubic-bezier(.34,1.56,.64,1) both; }
-@keyframes ssPop { 0% { transform: scale(0.7); } 60% { transform: scale(1.12); } 100% { transform: scale(1); } }
-.ss-toast-in { animation: ssToastIn .28s cubic-bezier(.34,1.56,.64,1) both; }
-@keyframes ssToastIn { from { opacity: 0; transform: translateX(24px) scale(0.96); } to { opacity: 1; transform: translateX(0) scale(1); } }
-.ss-toast-out { animation: ssToastOut .22s ease forwards; }
-@keyframes ssToastOut { to { opacity: 0; transform: translateX(24px) scale(0.96); } }
-.ss-pulse-ring { animation: ssPulseRing 1.8s ease-in-out infinite; }
-@keyframes ssPulseRing { 0%, 100% { box-shadow: 0 0 0 0 var(--coral-soft); } 50% { box-shadow: 0 0 0 8px transparent; } }
+.ss-fade-in {
+  animation: ssFadeIn 0.35s ease both;
+}
+@keyframes ssFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.ss-pop {
+  animation: ssPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+@keyframes ssPop {
+  0% {
+    transform: scale(0.7);
+  }
+  60% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.ss-toast-in {
+  animation: ssToastIn 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+@keyframes ssToastIn {
+  from {
+    opacity: 0;
+    transform: translateX(24px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+.ss-toast-out {
+  animation: ssToastOut 0.22s ease forwards;
+}
+@keyframes ssToastOut {
+  to {
+    opacity: 0;
+    transform: translateX(24px) scale(0.96);
+  }
+}
+.ss-pulse-ring {
+  animation: ssPulseRing 1.8s ease-in-out infinite;
+}
+@keyframes ssPulseRing {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 var(--coral-soft);
+  }
+  50% {
+    box-shadow: 0 0 0 8px transparent;
+  }
+}
 
 /* ---------------------------------------------------------------- the glow
 
@@ -121,18 +366,41 @@
 
    Deliberately slow. 2.6s is roughly a resting breath, which reads as calm
    rather than urgent — this is the app inviting a tap, not demanding one. */
-.ss-glow { box-shadow: var(--glow); }
-.ss-breathe { animation: ssBreathe 2.6s cubic-bezier(.45,0,.55,1) infinite; }
+.ss-glow {
+  box-shadow: var(--glow);
+}
+.ss-breathe {
+  animation: ssBreathe 2.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
 @keyframes ssBreathe {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(232,196,106,0.0), var(--glow-soft); }
-  50% { box-shadow: 0 0 0 10px rgba(232,196,106,0.0), 0 0 34px -4px rgba(232,196,106,0.8); }
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 0 rgba(232, 196, 106, 0),
+      var(--glow-soft);
+  }
+  50% {
+    box-shadow:
+      0 0 0 10px rgba(232, 196, 106, 0),
+      0 0 34px -4px rgba(232, 196, 106, 0.8);
+  }
 }
 /* The halo version, for circular things — rings and streak counters. */
-.ss-halo { animation: ssHalo 2.6s cubic-bezier(.45,0,.55,1) infinite; border-radius: 999px; }
+.ss-halo {
+  animation: ssHalo 2.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  border-radius: 999px;
+}
 @keyframes ssHalo {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(232,196,106,0.5); }
-  70% { box-shadow: 0 0 0 14px rgba(232,196,106,0); }
-  100% { box-shadow: 0 0 0 0 rgba(232,196,106,0); }
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(232, 196, 106, 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 14px rgba(232, 196, 106, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(232, 196, 106, 0);
+  }
 }
 
 /* -------------------------------------------------------------- progress
@@ -141,16 +409,41 @@
    new value reads as a number changing; a bar that travels reads as something
    you did. That difference is the whole reason a student comes back to look at
    it, so the easing is the feature, not the polish. */
-.ss-bar { height: 8px; border-radius: 999px; background: var(--ring-track); overflow: hidden; }
-.ss-bar-fill { height: 100%; border-radius: 999px; transition: width .85s cubic-bezier(.22,1,.36,1), background .3s ease; position: relative; }
+.ss-bar {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--ring-track);
+  overflow: hidden;
+}
+.ss-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition:
+    width 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.3s ease;
+  position: relative;
+}
 /* A sheen that travels the filled portion once, on mount. Announces the fill
    without animating forever. */
 .ss-bar-fill::after {
-  content: ""; position: absolute; inset: 0; border-radius: 999px;
-  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.35) 50%, transparent 100%);
-  transform: translateX(-100%); animation: ssSheen 1.5s cubic-bezier(.22,1,.36,1) .25s 1 both;
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.35) 50%,
+    transparent 100%
+  );
+  transform: translateX(-100%);
+  animation: ssSheen 1.5s cubic-bezier(0.22, 1, 0.36, 1) 0.25s 1 both;
 }
-@keyframes ssSheen { to { transform: translateX(100%); } }
+@keyframes ssSheen {
+  to {
+    transform: translateX(100%);
+  }
+}
 
 /* ---------------------------------------------------------------- reward
 
@@ -158,71 +451,255 @@
    never on a page that merely lists things already earned — a celebration you
    can trigger by scrolling is not a reward, it's decoration, and it devalues
    the real ones. */
-.ss-reward { animation: ssReward .9s cubic-bezier(.34,1.56,.64,1) both; }
+.ss-reward {
+  animation: ssReward 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
 @keyframes ssReward {
-  0% { transform: scale(0.86); box-shadow: 0 0 0 0 rgba(43,229,155,0.55); }
-  45% { transform: scale(1.06); box-shadow: 0 0 0 12px rgba(43,229,155,0); }
-  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(43,229,155,0); }
+  0% {
+    transform: scale(0.86);
+    box-shadow: 0 0 0 0 rgba(43, 229, 155, 0.55);
+  }
+  45% {
+    transform: scale(1.06);
+    box-shadow: 0 0 0 12px rgba(43, 229, 155, 0);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(43, 229, 155, 0);
+  }
 }
 
 /* A row that lifts on press rather than only on hover — most of this app is
    used with a thumb, and hover states are invisible on a phone. */
-.ss-tap { transition: transform .12s cubic-bezier(.34,1.56,.64,1), box-shadow .18s ease; }
-.ss-tap:active { transform: scale(0.975); }
+.ss-tap {
+  transition:
+    transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.18s ease;
+}
+.ss-tap:active {
+  transform: scale(0.975);
+}
 
-.ss-kanban-col { transition: background .15s ease; border-radius: 16px; }
-.ss-kanban-col.drag-over { background: var(--cobalt-soft); }
-.ss-drag-card { cursor: grab; transition: transform .15s ease, box-shadow .15s ease, opacity .15s ease; }
-.ss-drag-card:active { cursor: grabbing; }
-.ss-drag-card.dragging { opacity: 0.4; }
-.ss-drag-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); }
+.ss-kanban-col {
+  transition: background 0.15s ease;
+  border-radius: 16px;
+}
+.ss-kanban-col.drag-over {
+  background: var(--cobalt-soft);
+}
+.ss-drag-card {
+  cursor: grab;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    opacity 0.15s ease;
+}
+.ss-drag-card:active {
+  cursor: grabbing;
+}
+.ss-drag-card.dragging {
+  opacity: 0.4;
+}
+.ss-drag-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lift);
+}
 
-.ss-check { transition: background .15s ease, transform .12s ease; }
-.ss-check:active { transform: scale(0.85); }
-.ss-strike { transition: color .2s ease, text-decoration-color .2s ease; }
-.ss-pie-cell { transition: opacity .15s ease, transform .15s ease; cursor: pointer; }
-.ss-legend-row { transition: background .15s ease, padding-left .15s ease; border-radius: 8px; cursor: pointer; }
-.ss-legend-row:hover { background: var(--surface-alt); }
-.ss-legend-row.active { background: var(--cobalt-soft); padding-left: 6px; }
-.ss-chip-x { transition: transform .12s ease; }
-.ss-chip-x:hover { transform: rotate(90deg); }
+.ss-check {
+  transition:
+    background 0.15s ease,
+    transform 0.12s ease;
+}
+.ss-check:active {
+  transform: scale(0.85);
+}
+.ss-strike {
+  transition:
+    color 0.2s ease,
+    text-decoration-color 0.2s ease;
+}
+.ss-pie-cell {
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease;
+  cursor: pointer;
+}
+.ss-legend-row {
+  transition:
+    background 0.15s ease,
+    padding-left 0.15s ease;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.ss-legend-row:hover {
+  background: var(--surface-alt);
+}
+.ss-legend-row.active {
+  background: var(--cobalt-soft);
+  padding-left: 6px;
+}
+.ss-chip-x {
+  transition: transform 0.12s ease;
+}
+.ss-chip-x:hover {
+  transform: rotate(90deg);
+}
 
-.ss-mood-btn { transition: transform .15s cubic-bezier(.34,1.56,.64,1), background .15s ease, border-color .15s ease; }
-.ss-mood-btn:hover { transform: translateY(-2px); }
-.ss-mood-btn.selected { transform: scale(1.08); }
+.ss-mood-btn {
+  transition:
+    transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background 0.15s ease,
+    border-color 0.15s ease;
+}
+.ss-mood-btn:hover {
+  transform: translateY(-2px);
+}
+.ss-mood-btn.selected {
+  transform: scale(1.08);
+}
 
-.ss-switch { position: relative; flex-shrink: 0; width: 44px; height: 26px; border-radius: 999px; border: none; cursor: pointer; transition: background .2s ease; }
-.ss-switch-knob { position: absolute; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: left .2s cubic-bezier(.34,1.56,.64,1); box-shadow: 0 1px 3px rgba(0,0,0,0.3); }
+.ss-switch {
+  position: relative;
+  flex-shrink: 0;
+  width: 44px;
+  height: 26px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.ss-switch-knob {
+  position: absolute;
+  top: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  transition: left 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
 
-.ss-dropdown { animation: ssDropdown .18s cubic-bezier(.34,1.56,.64,1) both; transform-origin: top right; }
-@keyframes ssDropdown { from { opacity: 0; transform: scale(0.92) translateY(-6px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+.ss-dropdown {
+  animation: ssDropdown 0.18s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  transform-origin: top right;
+}
+@keyframes ssDropdown {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
 
 /* Settings — grouped rows. A row is a whole tap target on touch, so the hit area is the
    row and not the label inside it, and the divider stops before the last child so a
    group never ends in a hanging line. */
-.ss-set-group > .ss-set-row + .ss-set-row { border-top: 1px solid var(--border); }
-.ss-set-row { display: flex; align-items: center; gap: 12px; width: 100%; padding: 13px 0; text-align: left; background: none; border: none; color: inherit; font: inherit; transition: background .15s ease, padding-left .15s ease; border-radius: 10px; }
-button.ss-set-row { cursor: pointer; }
-button.ss-set-row:hover { background: var(--surface-alt); padding-left: 8px; padding-right: 8px; }
-.ss-set-icon { display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 32px; height: 32px; border-radius: 10px; background: var(--surface-alt); }
-.ss-seg { display: flex; gap: 4px; padding: 4px; border-radius: 12px; background: var(--surface-alt); border: 1px solid var(--border); }
-.ss-seg-btn { flex: 1; padding: 7px 10px; border-radius: 9px; border: none; background: transparent; color: var(--ink-soft); font-family: var(--font-body); font-size: 13px; font-weight: 600; cursor: pointer; transition: background .18s ease, color .18s ease; white-space: nowrap; }
-.ss-seg-btn[aria-checked="true"] { background: var(--cobalt); color: #fff; }
+.ss-set-group > .ss-set-row + .ss-set-row {
+  border-top: 1px solid var(--border);
+}
+.ss-set-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 13px 0;
+  text-align: left;
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+  transition:
+    background 0.15s ease,
+    padding-left 0.15s ease;
+  border-radius: 10px;
+}
+button.ss-set-row {
+  cursor: pointer;
+}
+button.ss-set-row:hover {
+  background: var(--surface-alt);
+  padding-left: 8px;
+  padding-right: 8px;
+}
+.ss-set-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--surface-alt);
+}
+.ss-seg {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+}
+.ss-seg-btn {
+  flex: 1;
+  padding: 7px 10px;
+  border-radius: 9px;
+  border: none;
+  background: transparent;
+  color: var(--ink-soft);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.18s ease,
+    color 0.18s ease;
+  white-space: nowrap;
+}
+.ss-seg-btn[aria-checked="true"] {
+  background: var(--cobalt);
+  color: #fff;
+}
 
 /* One switch turns every animation in the app off. The prefers-reduced-motion media
    query does the same thing without asking, for students who set it at the OS level —
    the in-app toggle exists for everyone whose OS doesn't, or who only wants it here. */
-.ss-root.ss-reduce-motion *, .ss-root.ss-reduce-motion *::before, .ss-root.ss-reduce-motion *::after {
-  animation-duration: .001ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important;
-  transition-duration: .001ms !important; transition-delay: 0ms !important; scroll-behavior: auto !important;
+.ss-root.ss-reduce-motion *,
+.ss-root.ss-reduce-motion *::before,
+.ss-root.ss-reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-delay: 0ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  transition-delay: 0ms !important;
+  scroll-behavior: auto !important;
 }
 /* The pulsing glow is the first thing that has to go for anyone with vestibular
    sensitivity or a migraine — an infinite animation is far worse than a one-off
    one. The static glow stays, so the emphasis survives without the movement. */
 @media (prefers-reduced-motion: reduce) {
-  .ss-fade-in, .ss-pop, .ss-toast-in, .ss-toast-out, .ss-pulse-ring, .ss-dropdown,
-  .ss-breathe, .ss-halo, .ss-reward, .ss-bar-fill::after { animation: none !important; }
-  .ss-breathe { box-shadow: var(--glow-soft); }
-  .ss-bar-fill { transition: none !important; }
+  .ss-fade-in,
+  .ss-pop,
+  .ss-toast-in,
+  .ss-toast-out,
+  .ss-pulse-ring,
+  .ss-dropdown,
+  .ss-breathe,
+  .ss-halo,
+  .ss-reward,
+  .ss-bar-fill::after {
+    animation: none !important;
+  }
+  .ss-breathe {
+    box-shadow: var(--glow-soft);
+  }
+  .ss-bar-fill {
+    transition: none !important;
+  }
 }
-.ss-focus:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; }
+.ss-focus:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 2px;
+}

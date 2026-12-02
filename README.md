@@ -1,6 +1,6 @@
 # Student Survival
 
-A budget and uni-life companion for students: finance, academics, career, health and wellbeing, notes, events and a set of premium planning tools. Everything runs in the browser and is saved to `localStorage` (keys prefixed `unovia:`). There's no server.
+A budget and uni-life companion for students: finance, academics, career, health and wellbeing, notes, events and a set of premium planning tools. Everything runs in the browser and is saved to `localStorage` (keys prefixed `unovia:`). The only server code is four small payment functions in `api/billing/` for Premium subscriptions through Stripe.
 
 ## Run it
 
@@ -19,12 +19,49 @@ Other scripts:
 | `npm run build` | Production build into `dist/` |
 | `npm run preview` | Serve the production build locally |
 | `npm run format` | Format `src/` with Prettier |
+| `npm test` | Run the billing tests (fake Stripe, no network) |
 
 Built with React 19, Vite, Tailwind CSS 4 and lucide-react icons. Versions are pinned exactly in `package.json`. `lucide-react` is held at 1.26.0 because later releases redraw some of the icons the app uses.
+
+## Payments (Stripe)
+
+Premium costs £3.99 a month or £29.99 a year. The app has two billing modes:
+
+- **Demo** (the default): there's no payment provider. Premium is a local switch, and the app says "no payment is taken". This is what `npm run dev` and any static host give you.
+- **Stripe** (`VITE_BILLING_MODE=stripe`): real subscriptions through Stripe Checkout, with Stripe's billing portal for cancelling, switching plan, updating the card and viewing invoices.
+
+How it works:
+
+1. **Start Premium** calls `/api/billing/checkout`. The server picks the price for the chosen plan, so the browser never sets the amount, and the browser is sent to Stripe's hosted checkout. Card details never touch this app.
+2. Stripe redirects back to `/?checkout=success&session_id=…`. `/api/billing/verify` checks with Stripe that the session is complete and is for one of our prices. It then returns a token, signed with `ENTITLEMENT_SECRET`, that names the customer and subscription.
+3. On launch, at most every 6 hours, `/api/billing/status` re-reads the subscription from Stripe. Renewals, cancellations and failed payments are picked up there. Premium stays on for `active`, `trialing` and `past_due`.
+4. **Manage or cancel** calls `/api/billing/portal`, which opens Stripe's billing portal for the customer in the token only.
+
+There is no database, so Stripe is the source of truth. The server logic is in `api/_lib/billing.js` and is tested in `tests/billing.test.mjs`.
+
+### Setting it up
+
+1. In the Stripe dashboard, in test mode first:
+   - Create a product, "Student Survival Premium", with two recurring prices: £3.99 monthly and £29.99 yearly. Copy both price ids (`price_…`).
+   - Turn on the customer portal (Settings → Billing → Customer portal), allowing cancellation and plan switching between the two prices.
+2. Deploy to Vercel. The `api/` folder becomes serverless functions automatically.
+3. In Vercel → Settings → Environment Variables, set everything in [`.env.example`](.env.example): `VITE_BILLING_MODE=stripe`, `STRIPE_SECRET_KEY`, `STRIPE_PRICE_MONTHLY`, `STRIPE_PRICE_ANNUAL`, `ENTITLEMENT_SECRET` (32+ random characters) and `APP_URL`. Redeploy so the `VITE_` variable is built in.
+4. Test with card `4242 4242 4242 4242`, any future date and any CVC. Then swap in live keys and live price ids.
+
+For local testing of the payment flow, copy `.env.example` to `.env.local`, fill it in, and run `npx vercel dev`. The plain `npm run dev` has no `/api` routes, so stay in demo mode there.
+
+**Known limits:**
+
+- A subscription is remembered per browser. On a new device, or after clearing site data, Premium shows as off until "restore purchase" is added. That needs user accounts or an email sign-in link.
+- Premium features are unlocked in the browser, so a technical user could switch them on locally without paying. This is fine while all data is local. Once Premium includes server features (sync, AI), check the token on the server for those.
 
 ## Layout
 
 ```
+api/
+  billing/              checkout, verify, status, portal (Vercel serverless functions)
+  _lib/                 Stripe billing logic shared by those functions
+tests/                  billing tests (node --test)
 src/
   main.jsx              entry: theme, text size, providers, mount
   App.jsx               app shell: navigation, routing between screens, all persisted state

@@ -7,12 +7,14 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "format": "prettier --write \"src/**/*.{js,jsx,css}\""
+    "format": "prettier --write \"src/**/*.{js,jsx,css}\"",
+    "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {
     "lucide-react": "1.26.0",
     "react": "19.2.8",
-    "react-dom": "19.2.8"
+    "react-dom": "19.2.8",
+    "stripe": "23.1.0"
   },
   "devDependencies": {
     "@tailwindcss/vite": "4.3.3",
