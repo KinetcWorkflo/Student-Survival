@@ -42,7 +42,7 @@ There is no database, so Stripe is the source of truth. The server logic is in `
 ### Setting it up
 
 1. In the Stripe dashboard, in test mode first:
-   - Create a product, "Student Survival Premium", with two recurring prices: £3.99 monthly and £29.99 yearly. Copy both price ids (`price_…`).
+   - Create the product and its two prices (£3.99 monthly, £29.99 yearly) by running `STRIPE_SECRET_KEY=sk_test_… node scripts/create-stripe-products.mjs`. It prints the two price ids, and it is safe to run again. To do it by hand instead, give the product the tax code **Software as a service (SaaS) – personal use** (`txcd_10103000`). If Stripe **Managed Payments** is on, as it is by default on some accounts, checkout fails without one.
    - Turn on the customer portal (Settings → Billing → Customer portal), allowing cancellation and plan switching between the two prices.
 2. Deploy to Vercel. The `api/` folder becomes serverless functions automatically.
 3. In Vercel → Settings → Environment Variables, set everything in [`.env.example`](.env.example): `VITE_BILLING_MODE=stripe`, `STRIPE_SECRET_KEY`, `STRIPE_PRICE_MONTHLY`, `STRIPE_PRICE_ANNUAL`, `ENTITLEMENT_SECRET` (32+ random characters) and `APP_URL`. Redeploy so the `VITE_` variable is built in.
